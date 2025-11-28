@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Linear Regression in HTML + JavaScript</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f4f4;
+            padding: 20px;
+        }
+        .container {
+            background: white;
+            padding: 20px;
+            width: 500px;
+            margin: auto;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        input {
+            padding: 10px;
+            width: 100%;
+            font-size: 16px;
+            margin: 10px 0;
+        }
+        button {
+            padding: 12px;
+            width: 100%;
+            background: #0066ff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+        .result {
+            margin-top: 20px;
+            padding: 15px;
+            background: #e8f0ff;
+            border-left: 5px solid #0066ff;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>🏡 Linear Regression - House Price Prediction</h2>
+    <p>Enter house size (sq ft):</p>
+
+    <input id="inputSize" type="number" placeholder="Enter size e.g. 1750">
+
+    <button onclick="predictPrice()">Predict Price</button>
+
+    <div id="output" class="result"></div>
+</div>
+
+<script>
+    // Sample dataset
+    const X = [650, 800, 1000, 1200, 1500, 1800, 2000, 2200];  // Sizes
+    const y = [120, 150, 180, 220, 260, 300, 330, 360];       // Prices ($1000)
+
+    // Calculate mean
+    function mean(values) {
+        return values.reduce((a, b) => a + b, 0) / values.length;
+    }
+
+    // Calculate slope (m)
+    function calculateSlope(X, y) {
+        const xMean = mean(X);
+        const yMean = mean(y);
+
+        let numerator = 0;
+        let denominator = 0;
+
+        for (let i = 0; i < X.length; i++) {
+            numerator += (X[i] - xMean) * (y[i] - yMean);
+            denominator += Math.pow(X[i] - xMean, 2);
+        }
+
+        return numerator / denominator;
+    }
+
+    // Calculate intercept (b)
+    function calculateIntercept(X, y, m) {
+        const xMean = mean(X);
+        const yMean = mean(y);
+        return yMean - m * xMean;
+    }
+
+    // Predict function
+    function predictPrice() {
+        const size = parseFloat(document.getElementById("inputSize").value);
+
+        if (isNaN(size)) {
+            document.getElementById("output").innerHTML = "❗ Please enter a valid number.";
+            return;
+        }
+
+        const m = calculateSlope(X, y);
+        const b = calculateIntercept(X, y, m);
+
+        const predicted = m * size + b;
+
+        document.getElementById("output").innerHTML = `
+            <strong>Prediction Results:</strong><br>
+            House Size: ${size} sq ft <br>
+            Predicted Price: <strong>$${(predicted * 1000).toFixed(2)}</strong>
+        `;
+    }
+</script>
+
+</body>
+</html>
